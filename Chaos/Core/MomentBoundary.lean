@@ -37,9 +37,9 @@ def kernel (e s : ℝ) : ℝ :=
 def meanKernel (e x : ℝ) : ℝ :=
   ∫ y, kernel e (x ^ 2 + y ^ 2) ∂gaussianReal 0 1
 
-private def phase (e x y : ℝ) := (x ^ 2 - y ^ 2) / (x ^ 2 + y ^ 2 + e)
+def phase (e x y : ℝ) := (x ^ 2 - y ^ 2) / (x ^ 2 + y ^ 2 + e)
 
-private def first (e x y : ℝ) :=
+def first (e x y : ℝ) :=
   2 * (x / (x ^ 2 + y ^ 2 + e)) * (1 - phase e x y)
 
 def second (e x y : ℝ) :=

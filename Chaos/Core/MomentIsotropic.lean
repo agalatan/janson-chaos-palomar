@@ -26,7 +26,7 @@ variable {m n : ℕ}
 
 abbrev Choices (m : ℕ) := Fin m × (Fin m → Bool)
 
-private def sign (b : Bool) : ℝ := if b then -1 else 1
+def sign (b : Bool) : ℝ := if b then -1 else 1
 
 def signedShift (w : Choices m) (a : Fin m → ℝ) (i : Fin m) :=
   sign (w.2 i) * a (i + w.1)
