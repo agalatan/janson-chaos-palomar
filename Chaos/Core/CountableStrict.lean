@@ -730,10 +730,12 @@ theorem scaledAmplitude_second_ge {F : MvPolynomial (Fin n) ℝ} (hF : WienerCha
     rw [← Complex.reCLM_apply, ← ContinuousLinearMap.integral_comp_comm Complex.reCLM
       ((hregP.mul hregQ.conj).integrable ht_mem)] at hc
     exact hc
-  have hcs_pt (p : Entropy.Sample n) :
-      0 ≤ B_val ^ 2 * ‖Entropy.liftVal P r⁻¹ p‖ ^ 2 -
-        2 * B_val * I_val * (Entropy.liftVal P r⁻¹ p * conj (Entropy.liftVal Q r⁻¹ p)).re +
-        I_val ^ 2 * ‖Entropy.liftVal Q r⁻¹ p‖ ^ 2 := by
+  have hcs_int : 0 ≤ ∫ p, B_val ^ 2 * ‖Entropy.liftVal P r⁻¹ p‖ ^ 2 -
+      2 * B_val * I_val * (Entropy.liftVal P r⁻¹ p * conj (Entropy.liftVal Q r⁻¹ p)).re +
+      I_val ^ 2 * ‖Entropy.liftVal Q r⁻¹ p‖ ^ 2 ∂Entropy.law n := by
+    apply integral_nonneg
+    intro p
+    dsimp only [Pi.zero_apply]
     let u := Entropy.liftVal P r⁻¹ p
     let v := Entropy.liftVal Q r⁻¹ p
     have h0 : 0 ≤ ‖(B_val : ℂ) * u - (I_val : ℂ) * v‖ ^ 2 := sq_nonneg _
@@ -748,8 +750,7 @@ theorem scaledAmplitude_second_ge {F : MvPolynomial (Fin n) ℝ} (hF : WienerCha
       rw [hmul, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
     rw [hre] at h0
     dsimp [u, v] at h0
-    linarith
-  have hcs_int := integral_nonneg (μ := Entropy.law n) hcs_pt
+    linarith only [h0]
   have h12_int : Integrable (fun p ↦ B_val ^ 2 * ‖Entropy.liftVal P r⁻¹ p‖ ^ 2 -
       2 * B_val * I_val * (Entropy.liftVal P r⁻¹ p * conj (Entropy.liftVal Q r⁻¹ p)).re)
       (Entropy.law n) := (hint_P2.const_mul _).sub (hint_PQ.const_mul _)

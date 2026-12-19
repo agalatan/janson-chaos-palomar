@@ -882,18 +882,12 @@ private lemma complexWick_rotSlot {k l n : ℕ} (hd : 0 < k + l) {c s : ℝ}
     by_cases h : (finProdFinEquiv.symm i).2 = ⟨0, hd⟩
     · simp only [h, ↓reduceIte] at hre him ⊢
       apply Complex.ext
-      · change rotSlot k l n hd c s x (Fin.castAdd M i) / √2 =
-          c * (x (Fin.castAdd M i) / √2) - s' * (x (Fin.natAdd M i) / √2)
-        rw [hre]; ring
-      · change rotSlot k l n hd c s x (Fin.natAdd M i) / √2 =
-          c * (x (Fin.natAdd M i) / √2) + s' * (x (Fin.castAdd M i) / √2)
-        rw [him]; ring
+      · simp only [stdComplexCoord, Complex.mul_re, hre, him]
+        ring
+      · simp only [stdComplexCoord, Complex.mul_im, hre, him]
+        ring
     · simp only [h, ↓reduceIte] at hre him ⊢
-      apply Complex.ext
-      · change rotSlot k l n hd c s x (Fin.castAdd M i) / √2 = x (Fin.castAdd M i) / √2
-        rw [hre]
-      · change rotSlot k l n hd c s x (Fin.natAdd M i) / √2 = x (Fin.natAdd M i) / √2
-        rw [him]
+      simp only [stdComplexCoord, hre, him]
   rw [eval_sharpComplex, eval_sharpComplex, ← mul_assoc, mul_comm (⟨c, s⟩ : ℂ), mul_assoc]
   congr 1
   rw [Finset.mul_sum]
@@ -1028,7 +1022,7 @@ private lemma sharpComplex_norm_moment_eq {k l n : ℕ} (hd : 0 < k + l) {p : �
           r * (Q (rotSlot k l n hd (a 0 / r) (-a 1 / r) x)).re =
             a 0 * eval x P.1 + a 1 * eval x P.2 := by
         dsimp [Q]
-        rw [complexWick_rotSlot]
+        rw [complexWick_rotSlot, Complex.mul_re]
         change r * ((a 0 / r) * eval x P.1 - (-a 1 / r) * eval x P.2) = _
         have hr0 : r ≠ 0 := hr.ne'
         field_simp
