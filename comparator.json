@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Janson.moments",
+    "Janson.firstMoment",
+    "Janson.squaredExcess",
+    "Janson.sharpness",
+    "Janson.closedMoments",
+    "Janson.closedFirstMoment",
+    "Janson.closedSquaredExcess"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

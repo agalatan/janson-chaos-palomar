@@ -1,0 +1,128 @@
+version: "v0.4"
+project:
+  name: "Sharp moment comparisons for real Gaussian chaoses"
+  description: >-
+    Let F belong to a real homogeneous Wiener chaos of positive order d, and
+    let G be a centered Gaussian with the same second moment. For every finite
+    real p ≥ 1, the absolute p-th moment of F is at most that of G when p ≤ 2
+    and at least that of G when p ≥ 2. Equality holds exactly when p = 2,
+    d = 1 or F is zero. In particular, the first absolute moment is at most
+    √(2/π) times the L² norm. At every positive threshold the expected squared
+    excess of |F| dominates that of |G|. We prove these comparisons for
+    Gaussian polynomials and for their L² closure over countably many
+    independent inputs. In each fixed order a single sequence of polynomials
+    with unit second moment approaches all the Gaussian bounds as the number
+    of inputs grows.
+  authors: ["Alin Galatan"]
+  license: Apache-2.0
+  responsible_maintainers: ["Alin Galatan"]
+classification:
+  arxiv: [math.PR]
+  msc2020: [60G15, 60H07, 26D15, 60F05]
+sources:
+  - title: Sharp moment comparisons for Gaussian chaoses
+    authors: [Alin Galatan]
+    type: paper
+    id: "10.5281/zenodo.25365616"
+    location: "https://doi.org/10.5281/zenodo.25365616"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Theorems 1.1 and 1.2 in version 2. Appendix A compares the proofs in the paper and Lean."
+  - title: Gaussian Hilbert Spaces
+    authors: [Svante Janson]
+    type: book
+    location: "Cambridge Tracts in Mathematics 129, Cambridge University Press, 1997"
+    relationship: background
+    note: "Corollary 7.36 and Remark 7.37 give the even-moment maximization result and ask about other exponents."
+  - title: "L^p-norms of Hermite polynomials and an extremal problem on Wiener chaos"
+    authors: [L. Larsson-Cohn]
+    type: paper
+    id: "10.1007/BF02384506"
+    relationship: background
+    note: "Earlier results on Wick powers in the extremal problem."
+  - title: "Generalization of the Nualart–Peccati criterion"
+    authors: [E. Azmoodeh, D. Malicet, G. Mijoule, G. Poly]
+    type: paper
+    id: "10.1214/14-AOP992"
+    relationship: background
+    note: "Theorem 4.2 gives the earlier lower bound for even moments of order at least four."
+related_formalizations:
+  - id: "https://github.com/agalatan/grothendieck-lean/tree/29fb43b22ecaecafcccc784c5c8f5f2edd2b3bd3/janson-chaos"
+    relationship: adapts
+    note: >-
+      The Lean development accompanying the paper. This repository ports its
+      proofs to Lean modules, defines a separate Mathlib-only challenge and
+      proves the comparisons for the closure of eigenpolynomials.
+  - id: "https://github.com/mrdouglasny/gaussian-hilbert"
+    relationship: other
+    note: >-
+      An earlier version of the proof used a port of parts of Michael R.
+      Douglas's library. The current Hermite representation is built on Mathlib.
+status:
+  scope: >-
+    Seven scalar results for every d ≥ 1. The finite formulation uses the
+    Ornstein–Uhlenbeck eigenvalue equation. The countable formulation takes
+    the L² closure over finite prefixes. Sharpness allows increasing dimension.
+    The vector and complex extensions, density formulas and projection
+    consequences are outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, Anthropic Claude, Google Gemini]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: >-
+        AI agents helped develop the interpolation proof, formalize it, edit
+        the paper and check the correspondence between statements. Codex
+        prepared the module port, Challenge and Solution.
+  notes: >-
+    Alin Galatan directed the work and takes responsibility for the submission.
+    The paper combines human and AI writing. Human checking and understanding
+    cover some parts of the work. The original repository records the development.
+fidelity:
+  divergences: >-
+    We state comparisons of absolute moments before taking p-th roots, and scale
+    the Gaussian to the second moment of the input. The sharpness witnesses
+    converge in moments and squared excesses with varying finite input counts.
+    The formal proof of strictness on the closure uses dimension-independent
+    estimates. The scope is the scalar part of the article.
+review:
+  status: agent-reviewed
+  notes: >-
+    AI agents compared the theorem statements with the paper and its original
+    Lean package. This review does not establish priority or constitute peer review.
+alignment:
+  namespace: Janson
+  statements:
+    - source: "Theorem 1.1, finite inputs"
+      lean: Janson.firstMoment
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, closed chaos"
+      lean: Janson.closedFirstMoment
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2(i, iii), finite inputs"
+      lean: Janson.squaredExcess
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2(i, iii), closed chaos"
+      lean: Janson.closedSquaredExcess
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2(ii, iii), finite inputs"
+      lean: Janson.moments
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2(ii, iii), closed chaos"
+      lean: Janson.closedMoments
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2(iv)"
+      lean: Janson.sharpness
+      module: Solution
+      status: proved
+acknowledgements: "Thanks to the Lean and Mathlib communities and to Michael R. Douglas for the Gaussian Hilbert space library."
